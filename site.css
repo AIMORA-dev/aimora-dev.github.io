@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+body{margin:0;color:#112e40;font:18px/1.58 system-ui,sans-serif}
+.wrap,nav{width:min(88%,1060px);margin:auto}
+header,footer{background:#071d2e;color:white}
+nav,.links{display:flex;align-items:center;gap:12px 30px;flex-wrap:wrap;font-size:16px;font-weight:600}
+nav{padding:21px 0}
+a{color:#006c6d;text-underline-offset:.22em;text-decoration-thickness:1px}
+header a,footer a{color:white}
+nav a,.button{text-decoration:none}
+.brand{font-size:23px;line-height:1;letter-spacing:.16em;font-weight:800;margin-right:auto}
+.hero{background:linear-gradient(90deg,#071d2efa,#071d2eeb 25%,#071d2e00 92%),url(waveform.png) center/cover;padding:clamp(54px,7vw,98px) 0}
+.label{font:bold 13px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:#006c6d;margin:0 0 20px}
+.hero .label{color:#70edda}
+h1,h2{line-height:1.04;letter-spacing:-.043em;font-weight:600;margin:0 0 24px;text-wrap:balance}
+h1{font-size:clamp(43px,7.6vw,92px)}
+h2{font-size:clamp(32px,4vw,47px)}
+p{max-width:70ch}
+.hero p{max-width:47ch;text-shadow:0 1px 5px #071d2e}
+.links{margin-top:30px}
+.button{background:#85f0da;color:#071d2e;padding:13px 20px;border-radius:4px}
+a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #e79236;outline-offset:5px}
+section{padding:clamp(46px,6vw,84px) 0}
+figure{margin:32px 0 0}
+img,video{display:block;width:100%;height:auto}
+figcaption{font-size:15px;color:#425769;padding:18px 0;border-block:1px solid #ccdcdc}
+summary{cursor:pointer;color:#006c6d;font-size:16px;font-weight:600;margin-top:20px}
+video{margin:20px auto;max-width:800px}
+.tint{background:#eef6f5}
+dl{margin:36px 0 0;display:grid;grid-template-columns:30% auto}
+dt,dd{margin:0;padding:24px 0;border-top:1px solid #c1d3d4}
+dt{font-weight:650;padding-right:24px}
+footer{padding:48px 0;font-size:16px}
+footer a{color:#85f0da}
+@media(max-width:720px){
+body{font-size:16px}
+nav{font-size:14px;gap:16px}
+.brand{width:100%;font-size:20px}
+.hero{background-image:linear-gradient(#071d2eb0,#071d2ee6),url(waveform.png)}
+dl{display:block}
+dt{padding-bottom:6px}
+dd{border:0;padding-top:0}
+figure{margin-inline:-4%}
+figcaption{padding-inline:4%}
+}

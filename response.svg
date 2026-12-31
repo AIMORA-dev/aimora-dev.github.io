@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="478" viewBox="0 0 1280 478" role="img" aria-labelledby="title description">
+<title id="title">Inverter active power after a 0.40 pu increase in setpoint</title>
+<desc id="description">Recorded data from the AIMORA public inverter example, revision 5c4c791d. Left panel shows the step at 50 ms. Right panel magnifies the peak at 51.30 ms and decay toward 0.85 pu. Lines connect selected samples.</desc>
+<rect width="1280" height="478" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#10273c">
+<g font-size="26" font-weight="bold"><text x="34" y="46">Active power (pu)</text><text x="679" y="46">Peak and settling (pu)</text></g>
+<g stroke="#d7dfe4" stroke-width="1.5" fill="none">
+<path d="M85 100H625M85 160H625M85 220H625M85 280H625M85 340H625M175 100V400M355 100V400M535 100V400"/>
+<path d="M765 115H1215M765 200H1215M765 285H1215M765 370H1215M915 85V400M1065 85V400M1215 85V400"/>
+</g>
+<path d="M85 85V400H625M765 85V400H1215" stroke="#718391" stroke-width="1.6" fill="none"/>
+<g font-size="21" fill="#41556a">
+<g text-anchor="end">
+<text x="72" y="107">0.90</text><text x="72" y="167">0.80</text><text x="72" y="227">0.70</text><text x="72" y="287">0.60</text><text x="72" y="347">0.50</text><text x="72" y="407">0.40</text>
+<text x="752" y="122">0.865</text><text x="752" y="207">0.860</text><text x="752" y="292">0.855</text><text x="752" y="377">0.850</text>
+</g>
+<g text-anchor="middle">
+<text x="175" y="431">50</text><text x="355" y="431">51</text><text x="535" y="431">52</text>
+<text x="765" y="431">51</text><text x="915" y="431">54</text><text x="1065" y="431">57</text><text x="1215" y="431">60</text>
+<text x="355" y="463">Time (ms)</text><text x="990" y="463">Time (ms)</text>
+</g></g>
+<path d="M85 370H175V130H625M765 370H1215" fill="none" stroke="#b35118" stroke-width="3.5" stroke-dasharray="11 7"/>
+<g fill="none" stroke="#006a79" stroke-width="4.5" stroke-linejoin="round">
+<path d="M85 370H171.4L175 366 178.6 343.47 182.2 322.99 185.8 304.37 189.4 287.44 193 272.05 196.6 258.05 200.2 245.34 203.8 233.78 207.4 223.27 211 213.72 218.2 197.15 225.4 183.47 232.6 172.18 239.8 162.86 247 155.17 254.2 148.83 265 141.35 275.8 135.77 283 132.87 290.2 130.48 301 127.69 319 124.58 337 122.74 355 121.69 373 121.13 391 120.88 409 120.81 427 120.86 463 121.13 499 121.49 535 121.88 625 122.83"/>
+<path d="M765 134.55L770 118.78 775 111.59 780 109.66 785 110.95 795 118.54 805 128.94 815 140.04 840 166.93 865 191 890 212.25 915 230.98 940 247.48 965 262.03 990 274.85 1015 286.15 1065 304.88 1115 319.42 1165 330.72 1215 339.49"/>
+</g>
+<g font-size="22">
+<path d="M780 109.66V83H850" fill="none" stroke="#006a79" stroke-width="1.8"/>
+<circle cx="780" cy="109.66" r="6" fill="#006a79"/>
+<text x="860" y="90" fill="#006a79" font-weight="bold">0.86531 pu at 51.30 ms</text>
+<path d="M310 259h48" stroke="#006a79" stroke-width="4.5"/><text x="371" y="266">Inverter output</text>
+<path d="M310 301h48" stroke="#b35118" stroke-width="3.5" stroke-dasharray="11 7"/><text x="371" y="308">Setpoint</text>
+</g></g></svg>

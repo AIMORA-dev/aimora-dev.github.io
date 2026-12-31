@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIMORA | Power system simulation</title>
+<meta name="description" content="Study electromagnetic transients, switching events and converter controls with AIMORA. Run a public inverter example and compare recorded voltages with circuit equations.">
+<link rel="canonical" href="https://aimora-dev.github.io/">
+<meta property="og:image" content="https://aimora-dev.github.io/waveform.png">
+<meta property="og:title" content="AIMORA | Power system simulation">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+<nav aria-label="Main"><a class="brand" href="/">AIMORA</a>
+<a href="#studies">Studies</a><a href="/AIMORAResources/">Manual</a><a href="#access">Access</a><a href="https://github.com/AIMORA-dev">GitHub ↗</a></nav>
+<div class="hero">
+<div class="wrap">
+<p class="label">Electromagnetic transients</p>
+<h1>Power system<br>simulation</h1>
+<p>AIMORA is an engineering platform for studying how power networks respond to switching, faults and changes in converter controls.</p>
+<div class="links"><a class="button" href="/AIMORAResources/getting-started/">Run the inverter example →</a><a href="#studies">Explore the evidence</a></div>
+</div></div>
+</header>
+<main>
+<section class="wrap">
+<p class="label">01 &nbsp; / &nbsp; Public simulation</p>
+<h2>How far does the inverter overshoot?</h2>
+<p>At 50 ms, a grid-following inverter receives a new active power command. The target rises from 0.45 to 0.85 per unit (pu). The output peaks at <strong>0.86531 pu</strong> just <strong>1.30 ms</strong> later. The second plot expands the scale so you can see the return to the target.</p>
+<figure><a href="response.svg"><img src="response.svg" width="1280" height="478" alt="Active power rises at 50 ms, peaks at 51.30 ms and settles toward 0.85 pu. Open the full-size plot."></a>
+<figcaption>Selected samples from a 150 ms simulation at 20 µs intervals. This averaged model excludes switching ripple. <a href="https://github.com/AIMORA-dev/AIMORAResources/blob/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples/emt/inverter/outputs/inverter_timeseries.csv">Inspect all 7,501 samples</a></figcaption></figure>
+<div class="links"><a href="https://github.com/AIMORA-dev/.github/blob/main/examples/Inverter.ipynb">Open the notebook</a><a href="https://github.com/AIMORA-dev/AIMORA.jl/blob/main/VERIFICATION.md">Compare time steps</a></div>
+<details><summary>Watch the response in slow motion · 11 seconds</summary>
+<video controls playsinline preload="none" aria-label="Silent animation of the active power step described above" src="inverter.mp4"></video></details>
+</section>
+<div class="tint"><section class="wrap" id="studies">
+<p class="label">02 &nbsp; / &nbsp; Archived waveforms</p>
+<h2>Check the voltage against circuit theory</h2>
+<p>These studies use recorded network voltages. You can repeat the comparisons with Python and the public CSV files. Running the original network simulations may require production access.</p>
+<dl>
+<dt>Capacitor energization</dt><dd>A series RLC circuit reaches 1.92395 pu at 500 µs. The analytical peak is 1.92444 pu at 496.9 µs. Across the full trace, the largest absolute difference is 0.03091 pu.</dd>
+<dt>Travelling wave</dt><dd>The first load sample above 0.5 pu occurs at 40 µs, the specified line delay. The 20 µs sampling interval limits the timing precision.</dd>
+<dt>Tie switch closure</dt><dd>The bus voltages are 0.5 and 0 pu at the 40 µs switching instant. By the next sample, both are within 0.000001 pu of one third.</dd>
+</dl>
+<div class="links"><a href="https://github.com/AIMORA-dev/.github/blob/main/examples/comparisons.md">Read all five comparisons →</a><a href="https://github.com/AIMORA-dev/AIMORAResources/blob/main/GALLERY.md">Browse ten cases</a></div>
+</section></div>
+<section class="wrap" id="access">
+<p class="label">03 &nbsp; / &nbsp; Using AIMORA</p>
+<h2>Plan a study</h2>
+<p>Start with the <a href="/AIMORAResources/study-reference/">study guide</a> to check available models, assumptions and execution requirements. The public inverter example runs under the package’s noncommercial terms.</p>
+<dl>
+<dt>Research</dt><dd>Production access is free for noncommercial research after notification. <a href="mailto:ahmed_elkholy@f-eng.tanta.edu.eg?subject=AIMORA%20research%20notification">Send your study topic</a>, affiliation and confirmation of noncommercial use.</dd>
+<dt>Industry</dt><dd>Commercial and internal industry studies require a paid agreement. <a href="https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md">Review licensing and contact options</a>, including mixed academic and industry projects.</dd>
+<dt>Independent review</dt><dd>Use the <a href="https://github.com/AIMORA-dev/.github/blob/main/ROADMAP.md">review guide</a> or choose a <a href="https://github.com/AIMORA-dev/AIMORAResources/labels/good%20first%20issue">first contribution</a> that uses public data.</dd>
+</dl>
+</section>
+</main>
+<footer><div class="wrap">AIMORA was launched by Ahmed Elkholy and Mohamed Numira.
+<div class="links"><a href="https://www.linkedin.com/company/aimora-dev/">LinkedIn</a><a href="https://github.com/AIMORA-dev">GitHub</a><a href="/AIMORAResources/">Engineering manual</a><a href="https://github.com/AIMORA-dev/.github/blob/main/CITATION.cff">Citation</a></div></div></footer>
+</body></html>
