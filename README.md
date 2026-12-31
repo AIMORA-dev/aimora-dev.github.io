@@ -1,9 +1,17 @@
-# [AIMORA](https://aimora-dev.github.io/)
+# AIMORA website
 
-The public website for the AIMORA power system simulation platform. GitHub Pages serves the static files on main. The [engineering manual](https://aimora-dev.github.io/AIMORAResources/) is built separately.
+[Platform overview](https://aimora-dev.github.io/) · [Switching study](https://aimora-dev.github.io/switching/) · [Engineering manual](https://aimora-dev.github.io/AIMORAResources/) · [Access and licensing](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md)
 
-The decorative cover comes from the [organization profile](https://github.com/AIMORA-dev/.github/tree/b5af604/profile). Use the [study reference](https://aimora-dev.github.io/AIMORAResources/study-reference/) for calculation requirements.
+This repository publishes the AIMORA power system simulation website through GitHub Pages. The [engineering manual](https://github.com/AIMORA-dev/AIMORAResources/tree/main/docs) is maintained separately.
 
-See the [website license](LICENSE) and [component terms](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md).
+## Explore capacitor bank switching
 
-[Capacitor bank switching](https://aimora-dev.github.io/switching/) includes archived terminal traces, a silent replay and an editable notebook. The [public build](https://github.com/AIMORA-dev/.github/actions/runs/53046314998) records the inputs and checks. See the [source attribution](https://github.com/AIMORA-dev/AIMORAResources/blob/5c4c791/AIMORACases/examples/classic_emtp/SOURCE.md).
+Select a breaker pole to inspect the bus voltage, bank voltage and their difference. The [silent replay](switching/switching.mp4) shows all three poles over 50 ms. Use the [notebook](switching/Switching.ipynb) to change the recording window.
+
+The figures use [archived simulation samples](https://github.com/AIMORA-dev/AIMORAResources/tree/5c4c791/AIMORACases/examples/classic_emtp/case0007_capacitor_bank_recovery_voltage). The [public workflow](https://github.com/AIMORA-dev/.github/actions/runs/53046314998) checked the voltage differences and ran the notebook. The [homepage cover](waveform.png) is decorative.
+
+## Site files
+
+- [Homepage](index.html) and [shared styles](site.css)
+- [Switching study](switching/index.html) and [plot controls](switching/study.css)
+- [Website license](LICENSE) and [case attribution](https://github.com/AIMORA-dev/AIMORAResources/blob/5c4c791/AIMORACases/examples/classic_emtp/SOURCE.md)
