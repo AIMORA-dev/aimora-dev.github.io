@@ -15,3 +15,7 @@ The figures use [archived simulation samples](https://github.com/AIMORA-dev/AIMO
 - [Homepage](index.html) and [shared styles](site.css)
 - [Switching study](switching/index.html) and [plot controls](switching/study.css)
 - [Website license](LICENSE) and [case attribution](https://github.com/AIMORA-dev/AIMORAResources/blob/5c4c791/AIMORACases/examples/classic_emtp/SOURCE.md)
+
+## Appearance
+
+Choose System, Light or Dark in the header. The website and manual share the browser preference on aimora-dev.github.io. The manual also supports its additional code themes. When changing [brand.css](brand.css) or [theme.js](theme.js), keep the copies in [the manual assets](https://github.com/AIMORA-dev/AIMORAResources/tree/main/docs/src/assets) identical so both sites can build independently.
