@@ -18,14 +18,9 @@ p{max-width:70ch}
 .hero p{max-width:47ch;text-shadow:0 1px 5px #071d2e}
 .links{margin-top:30px}
 .button{background:#85f0da;color:#071d2e;padding:13px 20px;border-radius:4px}
-a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:2px}
+a:hover{text-decoration:underline;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid #e79236;outline-offset:5px}
 section{padding:clamp(46px,6vw,84px) 0}
-figure{margin:32px 0 0}
-img,video{display:block;width:100%;height:auto}
-figcaption{font-size:15px;color:#425769;padding:18px 0;border-block:1px solid #ccdcdc}
-summary{cursor:pointer;color:#006c6d;font-size:16px;font-weight:600;margin-top:20px}
-video{margin:20px auto;max-width:800px}
 .tint{background:#eef6f5}
 dl{margin:36px 0 0;display:grid;grid-template-columns:30% auto}
 dt,dd{margin:0;padding:24px 0;border-top:1px solid #c1d3d4}
@@ -40,8 +35,11 @@ nav{font-size:14px;gap:16px}
 dl{display:block}
 dt{padding-bottom:6px}
 dd{border:0;padding-top:0}
-figure{margin-inline:-4%}
-figcaption{padding-inline:4%}
 }
 
 dd a{overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:36px;list-style:none;padding:0;margin:40px 0;counter-reset:step}
+.steps li{border-top:2px solid #197b7c;padding-top:16px;counter-increment:step}
+.steps li:before{content:counter(step,decimal-leading-zero);font:14px ui-monospace,monospace;color:#006c6d;display:block;margin-bottom:16px}
+.steps a,dt a{font-weight:650;text-decoration:none}
+.steps p{font-size:16px;margin:10px 0}

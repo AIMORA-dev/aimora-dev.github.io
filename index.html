@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIMORA | Power system simulation</title>
-<meta name="description" content="Study electromagnetic transients, switching events and converter controls with AIMORA. Run a public inverter example and compare recorded voltages with circuit equations.">
+<meta name="description" content="Study electromagnetic transients, switching events and converter controls with AIMORA. Explore network models, equipment parameters and engineering workflows.">
 <link rel="canonical" href="https://aimora-dev.github.io/">
 <meta property="og:image" content="https://aimora-dev.github.io/waveform.png">
 <meta property="og:title" content="AIMORA | Power system simulation">
@@ -13,49 +13,50 @@
 <body>
 <header>
 <nav aria-label="Main"><a class="brand" href="/">AIMORA</a>
-<a href="#studies">Studies</a><a href="/AIMORAResources/">Manual</a><a href="#access">Access</a><a href="https://github.com/AIMORA-dev">GitHub ↗</a></nav>
+<a href="#studies">Applications</a><a href="/AIMORAResources/">Documentation</a><a href="#access">Access</a><a href="https://github.com/AIMORA-dev">GitHub ↗</a></nav>
 <div class="hero">
 <div class="wrap">
-<p class="label">Electromagnetic transients</p>
+<p class="label">AIMORA</p>
 <h1>Power system<br>simulation</h1>
-<p>AIMORA is an engineering platform for studying how power networks respond to switching, faults and changes in converter controls.</p>
-<div class="links"><a class="button" href="/AIMORAResources/getting-started/">Run the inverter example →</a><a href="#studies">Explore the evidence</a></div>
+<p>Model electrical networks and study electromagnetic transients, from the first travelling wave on a line to the recovery voltage across a circuit breaker.</p>
+<div class="links"><a class="button" href="#studies">Explore applications ↓</a><a href="/AIMORAResources/">Documentation →</a></div>
 </div></div>
 </header>
 <main>
-<section class="wrap">
-<p class="label">01 &nbsp; / &nbsp; Public simulation</p>
-<h2>How far does the inverter overshoot?</h2>
-<p>At 50 ms, a grid-following inverter receives a new active power command. The target rises from 0.45 to 0.85 per unit (pu). The output peaks at <strong>0.86531 pu</strong> just <strong>1.30 ms</strong> later. The second plot expands the scale so you can see the return to the target.</p>
-<figure><a href="response.svg"><img src="response.svg" width="1280" height="478" alt="Active power rises at 50 ms, peaks at 51.30 ms and settles toward 0.85 pu. Open the full-size plot."></a>
-<figcaption>Selected samples from a 150 ms simulation at 20 µs intervals. This averaged model excludes switching ripple. <a href="https://github.com/AIMORA-dev/AIMORAResources/blob/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples/emt/inverter/outputs/inverter_timeseries.csv">Inspect all 7,501 samples</a></figcaption></figure>
-<div class="links"><a href="https://github.com/AIMORA-dev/.github/blob/main/examples/Inverter.ipynb">Open the notebook</a><a href="https://github.com/AIMORA-dev/AIMORA.jl/blob/main/VERIFICATION.md">Compare time steps</a></div>
-<details><summary>Watch the response in slow motion · 11 seconds</summary>
-<video controls playsinline preload="none" aria-label="Silent animation of the active power step described above" src="inverter.mp4"></video></details>
-</section>
-<div class="tint"><section class="wrap" id="studies">
-<p class="label">02 &nbsp; / &nbsp; Archived waveforms</p>
-<h2>Check the voltage against circuit theory</h2>
-<p>These studies use recorded network voltages. You can repeat the comparisons with Python and the public CSV files. Running the original network simulations may require production access.</p>
+<section class="wrap" id="studies">
+<p class="label">Applications</p>
+<h2>Electromagnetic transients</h2>
+<p>AIMORA represents the network, equipment and switching sequence in a single study. Select the electrical quantities to record and follow the response at each terminal.</p>
 <dl>
-<dt>Capacitor energization</dt><dd>A series RLC circuit reaches 1.92395 pu at 500 µs. The analytical peak is 1.92444 pu at 496.9 µs. Across the full trace, the largest absolute difference is 0.03091 pu.</dd>
-<dt>Travelling wave</dt><dd>The first load sample above 0.5 pu occurs at 40 µs, the specified line delay. The 20 µs sampling interval limits the timing precision.</dd>
-<dt>Tie switch closure</dt><dd>The bus voltages are 0.5 and 0 pu at the 40 µs switching instant. By the next sample, both are within 0.000001 pu of one third.</dd>
+<dt><a href="/AIMORAResources/emt-protection-breaker/">Switching and protection</a></dt>
+<dd>Define switching times and breaker logic. Inspect the current through each pole and the voltage that develops across its contacts.</dd>
+<dt><a href="/AIMORAResources/surge-insulation-platform/">Surges and insulation</a></dt>
+<dd>Study wave propagation along lines and towers. Locate voltage peaks at equipment terminals and across insulation.</dd>
+<dt><a href="/AIMORAResources/wideband-line-parameters/">Lines and cables</a></dt>
+<dd>Use conductor geometry and material properties to derive frequency-dependent line parameters for transient studies.</dd>
+<dt><a href="/AIMORAResources/transformer-reactor-hierarchy/">Transformers and reactors</a></dt>
+<dd>Select a winding or terminal representation for the frequency range of interest. Review the required test data and available output channels.</dd>
+<dt><a href="/AIMORAResources/extended-converter-systems/">Power electronics</a></dt>
+<dd>Choose how much detail to retain in semiconductor switches, controls and filters for the time scale of the study.</dd>
 </dl>
-<div class="links"><a href="https://github.com/AIMORA-dev/.github/blob/main/examples/comparisons.md">Read all five comparisons →</a><a href="https://github.com/AIMORA-dev/AIMORAResources/blob/main/GALLERY.md">Browse ten cases</a></div>
+</section>
+<div class="tint"><section class="wrap" id="platform">
+<p class="label">Engineering workflow</p>
+<h2>From network data to a study report</h2>
+<ol class="steps">
+<li><a href="/AIMORAResources/model-reference/">Build the model</a><p>Define buses, branches, sources and equipment ratings. Specify units and initial conditions.</p></li>
+<li><a href="/AIMORAResources/professional-workflow/">Set up the study</a><p>Choose the operating point, event sequence, time step and recording interval.</p></li>
+<li><a href="/AIMORAResources/results-and-reporting/">Review results</a><p>Inspect waveforms and event times. Record the model revision and calculation settings alongside the results.</p></li>
+</ol>
+<div class="links"><a href="/AIMORAResources/getting-started/">Getting started →</a><a href="/AIMORAResources/study-reference/">Study availability</a><a href="/AIMORAResources/api/">Programming interface</a></div>
 </section></div>
 <section class="wrap" id="access">
-<p class="label">03 &nbsp; / &nbsp; Using AIMORA</p>
-<h2>Plan a study</h2>
-<p>Start with the <a href="/AIMORAResources/study-reference/">study guide</a> to check available models, assumptions and execution requirements. The public inverter example runs under the package’s noncommercial terms.</p>
-<dl>
-<dt>Research</dt><dd>Production access is free for noncommercial research after notification. Include your study topic, affiliation and confirmation of noncommercial use.</dd>
-<dt>Industry</dt><dd>Commercial and internal industry studies require a paid agreement. <a href="https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md">Review licensing and contact options</a>, including mixed academic and industry projects.</dd>
-<dt>Independent review</dt><dd>Use the <a href="https://github.com/AIMORA-dev/.github/blob/main/ROADMAP.md">review guide</a> or choose a <a href="https://github.com/AIMORA-dev/AIMORAResources/labels/good%20first%20issue">first contribution</a> that uses public data.</dd>
-<dt>Contact us</dt><dd><a href="mailto:ahm_elkholy@outlook.com">ahm_elkholy@outlook.com</a></dd>
-</dl>
+<p class="label">Licensing</p>
+<h2>Access AIMORA</h2>
+<p>Production access is free for noncommercial research after notification. Industry use requires a paid agreement. <a href="https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md">View licensing options</a></p>
+<dl><dt>Contact us</dt><dd><a href="mailto:ahm_elkholy@outlook.com">ahm_elkholy@outlook.com</a></dd></dl>
 </section>
 </main>
 <footer><div class="wrap">AIMORA was launched by <a href="https://github.com/ahmelkholy">Ahmed Elkholy</a> and <a href="https://github.com/MohamedNumair">Mohamed Numira</a>.
-<div class="links"><a href="https://www.linkedin.com/company/aimora-dev/">LinkedIn</a><a href="https://github.com/AIMORA-dev">GitHub</a><a href="/AIMORAResources/">Engineering manual</a><a href="https://github.com/AIMORA-dev/.github/blob/main/CITATION.cff">Citation</a></div></div></footer>
+<div class="links"><a href="https://www.linkedin.com/company/aimora-dev/">LinkedIn</a><a href="https://github.com/AIMORA-dev">GitHub</a><a href="/AIMORAResources/">Documentation</a><a href="https://github.com/AIMORA-dev/.github/blob/main/CITATION.cff">Citation</a></div></div></footer>
 </body></html>
