@@ -43,3 +43,9 @@ dd a{overflow-wrap:anywhere}
 .steps li:before{content:counter(step,decimal-leading-zero);font:14px ui-monospace,monospace;color:#006c6d;display:block;margin-bottom:16px}
 .steps a,dt a{font-weight:650;text-decoration:none}
 .steps p{font-size:16px;margin:10px 0}
+.feature{display:grid;grid-template-columns:2fr 3fr;gap:4%;align-items:center;border-bottom:1px solid #c1d3d4}
+.feature figure{margin:0;min-width:0}
+.feature img{width:100%;height:auto;display:block}
+.feature figcaption{font-size:14px;color:#405969;text-align:center;margin-top:12px}
+.feature a{font-weight:650}
+@media(max-width:850px){.feature{grid-template-columns:1fr;gap:28px}}
