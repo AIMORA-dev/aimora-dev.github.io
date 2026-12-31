@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitor bank switching | AIMORA</title>
+<meta name="description" content="Examine the bus, bank and breaker voltages in an archived three-phase switching study.">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="/">AIMORA</a><a href="/AIMORAResources/">Documentation</a><a href="/AIMORAResources/example-catalog/">Examples</a><a href="/#access">Access</a></nav></header>
+<main class="wrap">
+<section>
+<p class="label">Case 0007 &nbsp; / &nbsp; Archived simulation</p>
+<h1>Capacitor bank switching</h1>
+<p>Three breaker poles receive an opening command at 1 ms. The bank retains charge as the 60 Hz supply voltage swings. To find the voltage across each pole, subtract the bank voltage from the bus voltage at the same instant.</p>
+<fieldset>
+<legend>Select a pole to inspect its terminals</legend>
+<input id="a" type="radio" name="pole"><label for="a">Pole A</label>
+<input id="b" type="radio" name="pole"><label for="b">Pole B</label>
+<input id="c" type="radio" name="pole" checked><label for="c">Pole C</label>
+<div class="plots">
+<figure><img src="pole-A.svg" alt="Pole A, with bus and bank traces. The voltage difference reaches its largest recorded magnitude at the right boundary."><figcaption><strong>1.881 pu at 50.00 ms</strong>The largest sample falls at the end of the record. Extend the study before drawing conclusions about the next crest.</figcaption></figure>
+<figure><img src="pole-B.svg" alt="Pole B, with bus and bank traces. The largest excursion is negative."><figcaption><strong>1.851 pu at 30.55 ms</strong>The deepest trough gives the largest magnitude. Looking only for positive crests would miss it.</figcaption></figure>
+<figure><img src="pole-C.svg" alt="Pole C, with bus and bank traces. The largest positive crest occurs at 44.45 milliseconds."><figcaption><strong>2.515 pu at 44.45 ms</strong>Pole C has the largest magnitude in the 50 ms window. A one-cycle record would miss this particular crest.</figcaption></figure>
+</div>
+</fieldset>
+<p class="note">Values above are magnitudes in per unit (pu). The dotted vertical line marks the opening command. Samples are 50 µs apart. The voltage trace alone cannot establish when current stops flowing.</p>
+</section>
+<section>
+<h2>Watch all three poles</h2>
+<video controls playsinline preload="metadata" aria-label="Silent replay of the archived three-pole voltage record" src="switching.mp4"></video>
+<p>The replay stretches 50 ms into 15 seconds. The clock shows simulation time. The peak magnitudes rank C, A, then B.</p>
+</section>
+<section>
+<h2>Change the recording window</h2>
+<ol>
+<li>Download the <a href="Switching.ipynb" download>notebook</a> and open it in Jupyter with Python 3 and Matplotlib. Run both cells to download and plot the archived samples.</li>
+<li>Set <code>end_ms</code> to <code>16.67</code> and rerun the plot cell. Which peak times change?</li>
+<li>Restore <code>50</code> to see the full record. To investigate a later crest you would need a longer simulation.</li>
+</ol>
+<div class="links"><a href="/AIMORAResources/generated/breaker-voltage/">Worked example</a><a href="/AIMORAResources/generated/classic_case0007_capacitor_bank_recovery_voltage_timeseries.csv" download>Download CSV</a><a href="https://github.com/AIMORA-dev/AIMORAResources/tree/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples/classic_emtp/case0007_capacitor_bank_recovery_voltage">Network inputs</a><a href="https://github.com/AIMORA-dev/.github/actions/runs/53046314998">Plot and notebook checks</a></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="/">AIMORA</a> &nbsp; / &nbsp; <a href="/AIMORAResources/generated/tower-surge/">Next study · Lightning on a 230 kV line →</a></div></footer>
+</body></html>
