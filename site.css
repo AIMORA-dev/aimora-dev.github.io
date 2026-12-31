@@ -43,3 +43,5 @@ dd{border:0;padding-top:0}
 figure{margin-inline:-4%}
 figcaption{padding-inline:4%}
 }
+
+dd a{overflow-wrap:anywhere}
