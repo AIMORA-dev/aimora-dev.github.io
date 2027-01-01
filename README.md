@@ -19,3 +19,7 @@ The figures use [archived simulation samples](https://github.com/AIMORA-dev/AIMO
 ## Appearance
 
 Choose System, Light or Dark in the header. The website and manual share the browser preference on aimora-dev.github.io. The manual also supports its additional code themes. When changing [brand.css](brand.css) or [theme.js](theme.js), keep the copies in [the manual assets](https://github.com/AIMORA-dev/AIMORAResources/tree/main/docs/src/assets) identical so both sites can build independently.
+
+## Using AI tools
+
+AI tools and agents may help you learn AIMORA, run studies and build noncommercial projects. Commercial use, including commercial AI training, needs written permission. Keep license and attribution notices, and do not use AI to bypass activation or obtain the private solver. See the [AI use policy](https://github.com/AIMORA-dev/.github/blob/main/AI-USE.md).

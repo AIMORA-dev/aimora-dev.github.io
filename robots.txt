@@ -1,3 +1,22 @@
+# Search engines are welcome. So are assistants that read a page to answer a user.
+# Collecting AIMORA material for AI training needs permission:
+# https://github.com/AIMORA-dev/.github/blob/main/AI-USE.md
+#
+# These rules are a request. They do not block a crawler that ignores them.
+# Google-Extended also stops Gemini from using these pages to support its answers.
+# It does not affect Google Search.
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+Disallow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://aimora-dev.github.io/sitemap.xml
