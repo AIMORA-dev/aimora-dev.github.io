@@ -56,3 +56,12 @@ dd a{overflow-wrap:anywhere}
 .staff-grid a{font-size:16px;overflow-wrap:anywhere}
 .aimora-site nav a[aria-current=page]{color:var(--mint);text-decoration:underline;text-underline-offset:.4em}
 .staff-grid .initials{display:grid;place-items:center;color:var(--link);font-size:1.55rem;font-weight:600}
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2rem;margin:2.6rem 0 4rem}
+.scope>div{border-top:2px solid var(--link);display:flex;flex-direction:column;padding-top:1rem}
+.scope h3{margin:0;font-size:1.25rem}
+.scope p{margin:.65rem 0 1.15rem;color:var(--quiet)}
+.scope a{margin-top:auto;font-size:1rem;font-weight:650}
+.skip{position:absolute;left:1rem;top:-8rem;padding:.75rem;background:var(--paper);z-index:5}
+.skip:focus{top:1rem}
+.hero .links>a:not(.button){background:#071d2ed9;padding:.65rem .85rem;border-radius:4px}
+@media(max-width:720px){.hero{background-image:linear-gradient(#071d2ed9,#071d2ee6),url(waveform.png)}}
