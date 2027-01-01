@@ -31,6 +31,11 @@
 <p class="note">Values above are magnitudes in per unit (pu). The dotted vertical line marks the opening command. Samples are 50 µs apart. The magnitude first exceeds 0.001 pu at 2.90 ms on C and 7.05 ms on A and B. These times mark voltage separation. To determine when current stops flowing, check the pole currents and switch states.</p>
 </section>
 <section>
+<h2 id="replay">Watch the three pole voltages</h2>
+<p>Play the 50 ms record in 15 seconds. The clock shows simulation time. Pole C has the largest voltage magnitude, followed by A and B.</p>
+<video controls playsinline preload="metadata" width="1280" height="720" aria-label="Silent replay of the archived breaker pole voltages" src="switching.mp4?v=53213829806"><a href="switching.mp4?v=53213829806">Download the silent replay</a></video>
+</section>
+<section>
 <h2 id="window">Does a longer recording change the answer?</h2>
 <p>Look at pole C over one 60 Hz cycle and then over three. Both windows start at 0 ms and include the opening command at 1 ms.</p>
 <table>
@@ -40,7 +45,6 @@
 <tr><th scope="row">50 ms</th><td>44.45 ms</td><td>2.51504 pu</td></tr></tbody>
 </table>
 <p>Both readings round to <strong>2.515 pu</strong>. The 50 µs sampling interval does not divide a 60 Hz cycle evenly. Samples land at slightly different points near each crest. The later maximum alone does not establish that the voltage is growing.</p>
-<p class="note"><a href="switching.mp4">Watch the archived 15-second replay</a>. The closing caption suggests extending the record. Earlier crests on A already match the final magnitude to three decimal places.</p>
 <details><summary>Reproduce the two windows in Python (optional)</summary>
 <ol>
 <li>Download the <a href="Switching.ipynb" download>notebook</a> and open it in Jupyter with Python 3 and Matplotlib. Run both cells to download and plot the archived samples.</li>
@@ -48,7 +52,7 @@
 <li>Restore <code>50</code> and rerun the plot cell. Check the printed values for C against the table. This changes only the portion of the saved record you inspect.</li>
 </ol>
 </details>
-<div class="links"><a href="/AIMORAResources/generated/breaker-voltage/">Worked example</a><a href="/AIMORAResources/generated/classic_case0007_capacitor_bank_recovery_voltage_timeseries.csv" download>Download CSV</a><a href="https://github.com/AIMORA-dev/AIMORAResources/tree/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples/classic_emtp/case0007_capacitor_bank_recovery_voltage">Network inputs</a><a href="https://github.com/AIMORA-dev/.github/actions/runs/53046314998">Plot and notebook checks</a></div>
+<div class="links"><a href="/AIMORAResources/generated/breaker-voltage/">Worked example</a><a href="/AIMORAResources/generated/classic_case0007_capacitor_bank_recovery_voltage_timeseries.csv" download>Download CSV</a><a href="https://github.com/AIMORA-dev/AIMORAResources/tree/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples/classic_emtp/case0007_capacitor_bank_recovery_voltage">Network inputs</a><a href="https://github.com/AIMORA-dev/.github/actions/runs/53213829806">Plot and notebook checks</a></div>
 </section>
 <section>
 <h2>Study a different capacitor bank</h2>
