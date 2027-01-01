@@ -49,9 +49,10 @@ dd a{overflow-wrap:anywhere}
 .feature figcaption{font-size:14px;color:var(--quiet);text-align:center;margin-top:12px}
 .feature a{font-weight:650}
 @media(max-width:850px){.feature{grid-template-columns:1fr;gap:28px}}
-.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:18px 48px;margin-top:3rem}
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px;margin-top:3rem}
 .staff-grid article{display:flex;align-items:center;gap:clamp(16px,2vw,26px);padding:2rem 0;border-top:2px solid var(--link)}
-.staff-grid h2{font-size:clamp(25px,2.4vw,34px);margin:0 0 .6rem}
-.staff-grid img{border-radius:50%;background:var(--wash);width:clamp(70px,12vw,104px);height:auto}
+.staff-grid h2{font-size:clamp(22px,1.8vw,30px);margin:0 0 .6rem}
+.staff-grid img,.staff-grid .initials{flex:none;aspect-ratio:1;border-radius:50%;background:var(--wash);width:clamp(70px,7vw,96px);height:auto}
 .staff-grid a{font-size:16px;overflow-wrap:anywhere}
 .aimora-site nav a[aria-current=page]{color:var(--mint);text-decoration:underline;text-underline-offset:.4em}
+.staff-grid .initials{display:grid;place-items:center;color:var(--link);font-size:1.55rem;font-weight:600}
