@@ -21,17 +21,17 @@
 <div class="wrap">
 <p class="label">AIMORA</p>
 <h1>Power system<br>simulation</h1>
-<p>Study electromagnetic transients in power networks. Explore a recorded breaker opening or use AIMORA to calculate transformer parameters from test data.</p>
-<div class="links"><a class="button" href="/switching/">Replay a breaker opening →</a><a href="/AIMORAResources/getting-started/#Calculate-transformer-parameters">Calculate transformer parameters</a><a href="#access">Ask about a pilot</a></div>
+<p>Study electromagnetic transients in power networks. Explore a recorded breaker opening in your browser. No installation or account required.</p>
+<div class="links"><a class="button" href="/switching/">Explore the breaker study →</a><a href="/AIMORAResources/getting-started/#Calculate-transformer-parameters">Transformer calculation · Julia required</a></div>
 </div></div>
 </header>
 <main id="content">
 <section class="wrap feature" aria-labelledby="switching">
 <div>
 <p class="label">Capacitor bank switching</p>
-<h2 id="switching">Which pole sees the highest recovery voltage?</h2>
-<p>All three poles receive an opening command at 1 ms. In this 50 ms record, pole C reaches 2.515 pu at 44.45 ms. A one-cycle recording would miss that peak.</p>
-<a href="/switching/">Inspect each pole and watch the replay →</a>
+<h2 id="switching">Why does pole C reach 2.515 pu?</h2>
+<p>At 11.10 ms, the supply side of pole C is near +1.000 per unit (pu) while the capacitor bank holds −1.515 pu. The voltage across the open contacts is the difference between the two.</p>
+<a href="/switching/#window">Check the first cycle against the full record →</a>
 </div>
 <figure><a href="/switching/"><img src="/AIMORAResources/generated/breaker-voltage.svg" width="800" height="382" alt="Voltage across each breaker pole over 50 milliseconds. Pole C has the largest positive crest."></a>
 <figcaption>Archived AIMORA simulation · Case 0007 · 50 µs sampling interval</figcaption></figure>
@@ -68,7 +68,7 @@
 <div class="links"><a class="button" href="https://aimora-access.ahmelkholy.workers.dev/account">Create an account or sign in →</a></div>
 <dl><dt>Free account</dt><dd>Sign in to manage your profile and requests. You can read the manual and run free examples without signing in.</dd>
 <dt>University research</dt><dd>Noncommercial research is free with approval. Sign in, enter your university email, describe your research and its funding, and confirm noncommercial use.<br><a href="https://aimora-access.ahmelkholy.workers.dev/research">Apply for a research license →</a></dd>
-<dt>Industry</dt><dd>Commercial studies require a paid agreement. Tell us about your team and deployment needs.<br><a href="https://aimora-access.ahmelkholy.workers.dev/contact">Request a quote →</a></dd>
+<dt>Industry</dt><dd>Commercial studies require a paid agreement. Tell us about your team and deployment needs.<br><a href="https://aimora-access.ahmelkholy.workers.dev/contact">Discuss industrial access →</a></dd>
 <dt>Existing users</dt><dd>Review an agreement, manage an approved pilot license or read support replies.<br><a href="https://aimora-access.ahmelkholy.workers.dev/">Open AIMORA Center →</a></dd></dl>
 <div class="links"><a href="https://aimora-access.ahmelkholy.workers.dev/contact">Contact us</a><a href="https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md">Licensing terms</a></div>
 </section>
