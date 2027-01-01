@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering studies | AIMORA</title>
+<meta name="description" content="Inspect AIMORA study records and browse case inputs.">
+<link rel="stylesheet" href="../site.css?v=2">
+<link rel="stylesheet" href="../studies/gallery.css">
+<link rel="stylesheet" href="../brand.css?v=nav2">
+<script src="../theme.js?v=photo2"></script>
+</head>
+<body>
+<header class="aimora-site"><nav aria-label="Main"><a class="brand" href="/">AIMORA</a><a href="/AIMORAResources/getting-started/">Get started</a><a href="/studies/">Examples</a><a href="/AIMORAResources/">Documentation</a><a href="/downloads/">Downloads</a><a href="https://aimora-access.ahmelkholy.workers.dev/account">Account</a></nav></header>
+<main class="wrap">
+<div class="screen">
+<p class="label">Engineering studies</p>
+<h1>Explore AIMORA results</h1>
+<p>Inspect saved samples from nine studies, or <a href="#library">browse all AIMORA cases</a>. To calculate new results without a license, start with <a href="/AIMORAResources/getting-started/">transformer parameters</a>.</p>
+<label>Study <select id="study"></select></label>
+<noscript>Open the <a href="/AIMORAResources/generated/case-library/">manual case library</a> to browse without scripting.</noscript>
+</div>
+<article>
+<p class="label" id="status"></p><h2 id="title"></h2>
+<p id="task"></p><div id="diagram" aria-label="Simplified study sequence"></div><p id="setup"></p>
+<div id="plot"></div>
+<div class="screen" id="controls"><label>Channel <select id="channel"></select></label>
+<label>Sample <input type="range" min="0" id="cursor" value="0"></label></div>
+<output id="sample"></output>
+<p id="reading"></p><p id="limit"></p>
+<small>Original engine and solver builds are unconfirmed.</small><p class="screen"><a id="raw">Source CSV</a> · <a id="code">Case script</a> · <a href="CASE-LICENSE.txt">Data license</a> · <a href="https://github.com/AIMORA-dev/AIMORAResources/blob/854f306bde6d72d395dcb3f3df046da3f53cadfc/AIMORACases/examples/classic_emtp/SOURCE.md">Classic case attribution</a></p>
+<details id="details"><summary>Record and provenance</summary><small id="source"></small></details>
+<p class="screen"><button id="print">Print study / Save PDF</button> <a href="../downloads/report.md" download>Report template</a></p>
+</article>
+<section id="library" class="screen">
+<h2>All AIMORA cases</h2>
+<p>Each entry links to the case and the script or helper that references AIMORA. Access describes rerunning the script. You can inspect the archived files without signing in.</p>
+<p>The library includes 114 of 115 registered cases, excluding a standalone matrix calculation, plus 28 additional phasor scripts. “Source only” means the script is available for inspection and its execution is unverified. Consult the <a href="/AIMORAResources/generated/availability/">study status</a> for planned capabilities.</p>
+<p>Seven AIMORA scripts completed the <a href="https://github.com/AIMORA-dev/.github/actions/runs/53216118008">public check</a>. Six stopped during import. Completion alone does not establish accuracy.</p>
+<div class="filters"><label>Find a case <input id="query" type="search" placeholder="Line, machine, RLC…"></label>
+<label>Execution <select id="filter"><option value="">All cases</option><option>Public run passed</option><option>Licensed</option><option>Script unavailable</option><option>Source only</option></select></label></div>
+<p role="status" id="count"></p><div id="list"></div></section>
+</main><script src="records.js"></script><script src="viewer.js"></script>
+</body></html>
