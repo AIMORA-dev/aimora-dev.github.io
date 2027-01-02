@@ -1,0 +1,7 @@
+/* Additional links on the product site. */
+@media(min-width:851px) and (max-width:1120px){
+  .aimora-site nav{gap:12px 16px;font-size:14px}
+}
+@media(max-width:720px){
+  .aimora-site nav a:is([href="/downloads/"],[href="/#access"],[href="#access"]){grid-column:span 2}
+}
