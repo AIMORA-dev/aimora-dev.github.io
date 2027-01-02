@@ -5,7 +5,9 @@ function updateCommands() {
     const python = byId("system").value;
     const folder = client === "codex" ? ".agents" : ".claude";
     byId("install-command").textContent = python + " AIMORASkills/tools/install.py " + client;
-    byId("test-command").textContent = python + " " + folder + "/skills/aimora-cases/scripts/cases.py find 0007";
+    const cases = python + " " + folder + "/skills/aimora-cases/scripts/cases.py ";
+    byId("test-command").textContent = cases + "find 0007";
+    byId("inspect-command").textContent = cases + "inspect classic_case0007_capacitor_bank_recovery_voltage --channel switch_voltage_switch_fixed_3_pu";
 }
 document.querySelector(".selectors").hidden = false;
 for (const control of document.querySelectorAll(".selectors select")) {

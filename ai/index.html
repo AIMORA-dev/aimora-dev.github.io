@@ -7,10 +7,10 @@
 <meta name="description" content="Install AIMORA Skills for Codex or Claude Code. Inspect an archived voltage waveform, prepare transformer inputs and review a load change in Studio.">
 <link rel="canonical" href="https://aimora-dev.github.io/ai/">
 <link rel="stylesheet" href="/site.css?v=3">
-<link rel="stylesheet" href="/brand.css?v=nav2">
+<link rel="stylesheet" href="/brand.css?v=nav3">
 <link rel="stylesheet" href="guide.css">
 <script src="/theme.js?v=photo2"></script>
-<script defer src="guide.js"></script>
+<script defer src="guide.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,10 @@
 <h2>Read a switching waveform</h2>
 <p>The case index covers 142 examples. Nine include selected samples. Try the following request in your assistant.</p>
 <div class="sample"><blockquote>Use aimora-cases to inspect case 0007. Find the largest absolute voltage sample across pole C. Report its sign, time and the other close crest. Cite the source CSV.</blockquote></div>
+<h3>Check the recorded values</h3>
+<p>After <a href="#install">installation</a>, run this command in the same workspace. It reads the saved pole C samples locally. You can check the answer without sending the data to an assistant.</p>
+<div class="sample"><code id="inspect-command">python3 .agents/skills/aimora-cases/scripts/cases.py inspect classic_case0007_capacitor_bank_recovery_voltage --channel switch_voltage_switch_fixed_3_pu</code></div>
+<p>For this channel, <code>matches</code> gives the largest sample and <code>other_strict_local_crest</code> gives the earlier crest. Read <code>signed</code> for the voltage in pu. Multiply <code>coordinate</code> by 1,000 to convert seconds to milliseconds.</p>
 <table>
 <caption>Case 0007 · Recorded voltage across pole C</caption>
 <thead><tr><th scope="col">Crest</th><th scope="col">Time (ms)</th><th scope="col">Voltage (pu)</th></tr></thead>
