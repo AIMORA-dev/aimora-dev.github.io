@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIMORA Skills | AI assistant guide</title>
+<meta name="description" content="Install AIMORA Skills for Codex or Claude Code. Inspect an archived voltage waveform, prepare transformer inputs and review a load change in Studio.">
+<link rel="canonical" href="https://aimora-dev.github.io/ai/">
+<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/brand.css?v=nav2">
+<link rel="stylesheet" href="guide.css">
+<script src="/theme.js?v=photo2"></script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="aimora-site"><nav aria-label="Main"><a class="brand" href="/">AIMORA</a><a href="/AIMORAResources/getting-started/">Get started</a><a href="/studies/">Examples</a><a href="/AIMORAResources/">Documentation</a><a href="/ai/" aria-current="page">AI guide</a><a href="https://aimora-access.ahmelkholy.workers.dev/account">Account</a></nav></header>
+<main id="content">
+<div class="intro tint"><div class="wrap">
+<p class="label">Engineering guide &nbsp; / &nbsp; AI assistants</p>
+<h1>AIMORA Skills</h1>
+<p>Find the highest voltage across a breaker pole, prepare transformer inputs or review a proposed edit in Studio. Your assistant uses AIMORA’s case records and project tools. You decide which changes to apply.</p>
+<div class="links"><a class="button" href="#install">Install the skills</a><a href="#cases">Try the waveform example →</a><a href="https://github.com/AIMORA-dev/AIMORASkills">GitHub repository ↗</a></div>
+</div></div>
+<div class="wrap guide">
+<aside aria-label="On this page">
+<p class="label">On this page</p>
+<a href="#install">Installation</a><a href="#cases">Read a waveform</a><a href="#study">Prepare inputs</a><a href="#studio">Review in Studio</a><a href="#files">Saved projects</a><a href="#access">Access and privacy</a><a href="#help">Troubleshooting</a>
+</aside>
+<div class="chapters">
+<section id="install">
+<h2>Install in one workspace</h2>
+<p>You need Git, Python 3.9 or later and either Codex or Claude Code. Open a terminal in your working folder, outside any AIMORA project package. Download the skills once and review the scripts before installing.</p>
+<p class="result">The skills use the <a href="https://github.com/AIMORA-dev/AIMORASkills/blob/main/LICENSE">PolyForm Noncommercial 1.0.0 license</a>. For commercial use, <a href="https://aimora-access.ahmelkholy.workers.dev/contact">contact AIMORA Center</a>.</p>
+<div class="sample"><code>git clone https://github.com/AIMORA-dev/AIMORASkills.git</code></div>
+<div class="selectors" hidden>
+<label>Assistant<select id="client"><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+<label>System<select id="system"><option value="python3">macOS / Linux</option><option value="py -3">Windows</option></select></label>
+</div>
+<noscript><p>These commands are for Codex on macOS and Linux. For Claude Code, replace <code>codex</code> with <code>claude</code> and <code>.agents</code> with <code>.claude</code>. For Windows use <code>py -3</code> instead of <code>python3</code>.</p></noscript>
+<div aria-live="polite">
+<div class="sample"><code id="install-command">python3 AIMORASkills/tools/install.py codex</code></div>
+<p>Restart your assistant in the same workspace. Check the installed case library with this command.</p>
+<div class="sample"><code id="test-command">python3 .agents/skills/aimora-cases/scripts/cases.py find 0007</code></div>
+</div>
+<p class="result"><strong>Expected result</strong> &nbsp; One capacitor bank case. <code>Licensed</code> describes running the network simulation. You can inspect its saved samples without an account.</p>
+<p><a href="/AIMORAResources/ai-assistants/">Installation reference</a> · <a href="https://github.com/AIMORA-dev/AIMORASkills/blob/main/LICENSE">License terms</a></p>
+</section>
+<section id="cases">
+<p class="label">aimora-cases &nbsp; / &nbsp; Offline example</p>
+<h2>Read a switching waveform</h2>
+<p>The case index covers 142 examples. Nine include selected samples. Try the following request in your assistant.</p>
+<div class="sample"><blockquote>Use aimora-cases to inspect case 0007. Find the largest absolute voltage sample across pole C. Report its sign, time and the other close crest. Cite the source CSV.</blockquote></div>
+<table>
+<caption>Case 0007 · Recorded voltage across pole C</caption>
+<thead><tr><th scope="col">Crest</th><th scope="col">Time (ms)</th><th scope="col">Voltage (pu)</th></tr></thead>
+<tbody><tr><th scope="row">Earlier</th><td>11.10</td><td>+2.51503000073</td></tr><tr><th scope="row">Largest</th><td>44.45</td><td>+2.51503658046</td></tr></tbody>
+</table>
+<p>Both readings round to 2.515 pu. Keep the original precision until you have selected the largest sample. The 50 μs sampling interval limits what you can infer between samples.</p>
+<a href="/switching/">Explore the waveform →</a> · <a href="https://github.com/AIMORA-dev/AIMORAResources/blob/7c5624f42d1668dcb260487302c02d35a97ed0e5/AIMORACases/examples/classic_emtp/case0007_capacitor_bank_recovery_voltage/outputs/classic_case0007_capacitor_bank_recovery_voltage_timeseries.csv">Source CSV</a>
+</section>
+<section id="study">
+<p class="label">aimora-study</p>
+<h2>Prepare transformer inputs</h2>
+<div class="sample"><blockquote>Use aimora-study to prepare a two-winding transformer calculation for 132/33 kV and 100 MVA. Identify missing test data before writing the script. Leave execution to me.</blockquote></div>
+<p>Check that the assistant asks for impedance, load loss, magnetizing current and the test bases. Once you have the measurements, use the public calculation to obtain winding matrices.</p>
+<a href="/AIMORAResources/getting-started/#Calculate-transformer-parameters">Calculate transformer parameters →</a>
+</section>
+<section id="studio">
+<p class="label">aimora-studio &nbsp; / &nbsp; Desktop pilot</p>
+<h2>Review a load change in Studio</h2>
+<p>Use a compatible signed-in build and a writable copy of the <a href="https://github.com/AIMORA-dev/AIMORAResources/blob/c70646d63ce8dad9692d0cf338ac888858f6073d/AIMORACases/examples/core/balanced_feeder/feeder.aimora.yaml">400 V feeder</a>. Public desktop installers are still on hold.</p>
+<ol>
+<li>Choose <strong>Tools → Review AI proposal</strong>. Select load <strong>L35</strong> and scenario <strong>Base</strong>.</li>
+<li>Review the shared values, then select <strong>Start local review</strong>. Leave the dialog open. Give the temporary folder path to your trusted local assistant with the request below.</li>
+</ol>
+<div class="sample"><blockquote>Use aimora-studio to inspect the review folder. If L35 in Base currently draws 35 kW and 15 kvar, propose 45 kW and 18 kvar. Keep Peak unchanged. Stop after submission.</blockquote></div>
+<ol start="3"><li>Select <strong>Review demand</strong>. Inspect the nominal calculation and the three-phase totals. Choose <strong>Apply</strong> or <strong>Cancel</strong>.</li>
+<li>If you apply the change, verify both scenarios, save the copy and reopen it.</li></ol>
+<table><caption>L35 · Expected total demand</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody><tr><th scope="row">Base</th><td>35 kW, 15 kvar</td><td><strong>45 kW, 18 kvar</strong></td></tr><tr><th scope="row">Peak</th><td>60 kW, 25 kvar</td><td>60 kW, 25 kvar</td></tr></tbody></table>
+<p>Recheck typed labels and rerun affected studies separately. The nominal calculation uses the bus rating. Operating voltage and cable losses require a network solution.</p>
+<h3>Draw an annotation</h3>
+<p>Start a new review and choose <strong>Drawing annotation</strong>. Request one line or rectangle with exact coordinates in drawing units. Check the dashed overview and detail before applying. An annotation creates no electrical connection.</p>
+<a href="/AIMORAResources/ai-studio/">Studio commands and approval steps →</a>
+</section>
+<section id="files">
+<h2>Work with a saved project</h2>
+<p>For a file review, select the compact <code>*.aimora.yaml</code> file or the folder containing <code>project.aimora.yaml</code>. The native file tools require Julia 1.10 and the public package versions listed in the walkthrough.</p>
+<div class="sample"><blockquote>Use aimora-studio to trace L35 from its terminal to its node. Show the connection ID and view. Propose a drawing-only change on a new copy. Check that the electrical model stays unchanged.</blockquote></div>
+<p>Keep the original folder. Exports omit ancillary data, scripts and results. Use the full Studio view to check symbol clearance and labels.</p>
+<a href="https://github.com/AIMORA-dev/AIMORASkills/blob/main/skills/aimora-studio/references/project-rules.md">Project folders and grammar</a> · <a href="https://github.com/AIMORA-dev/AIMORASkills/blob/main/skills/aimora-studio/references/commands.md">Saved-file walkthrough</a>
+</section>
+<section id="access">
+<p class="label">aimora-access</p>
+<h2>Access and privacy</h2>
+<p>Ask aimora-access to identify the first blocked step using a redacted diagnostic. Public examples, Studio sign-in and production simulation have different requirements. Production studies require an authorized runtime and a valid license.</p>
+<p>Each local review shares a temporary identifier, view, revision, visible coordinates and any selected load values. Studio removes the folder on receipt or normal exit. Your assistant provider may process the shared data. Keep credentials, activation files and confidential project content out of prompts.</p>
+<a href="/AIMORAResources/solver-reference/">License guide</a> · <a href="https://aimora-access.ahmelkholy.workers.dev/account">AIMORA Center ↗</a>
+</section>
+<section id="help">
+<h2>Troubleshooting</h2>
+<details><summary>The assistant cannot find a skill</summary><p>Check that you installed in the current workspace and selected the correct client. Restart the session. If the installer reports an existing folder, preserve local changes before updating it.</p></details>
+<details><summary>The Studio review option is missing</summary><p>Check that the build includes the Tools action and is connected to its engineering service. If the menu offers only annotations, check whether demand editing and nominal previews are enabled for the open feeder.</p></details>
+<details><summary>The review folder is rejected</summary><p>Use the same local account and temporary directory for Studio and the assistant. If the temporary roots differ, start the assistant with <code>TMPDIR</code> on macOS or Linux, or <code>TEMP</code> and <code>TMP</code> on Windows, set to the trusted parent of the Studio review folder for that session. The waiting period is five minutes. Start a fresh review after a timeout, a view change or a previous submission. Keep permissions intact.</p></details>
+<details><summary>The assistant submitted a proposal but nothing changed</summary><p>Return to Studio. Submission is only the first step. Review and apply the proposal there, then save the project yourself.</p></details>
+</section>
+</div></div></main>
+<footer><div class="wrap"><div class="links"><a href="/">AIMORA</a><a href="/AIMORAResources/">Documentation</a><a href="https://github.com/AIMORA-dev/AIMORASkills">AIMORA Skills</a><a href="https://aimora-access.ahmelkholy.workers.dev/contact">Contact us</a></div></div></footer>
+</body></html>
