@@ -6,13 +6,13 @@
 <title>Capacitor bank switching | AIMORA</title>
 <meta name="description" content="Examine the bus, bank and breaker voltages in an archived three-phase switching study.">
 <link rel="stylesheet" href="../site.css?v=2">
-<link rel="stylesheet" href="study.css?v=2">
+<link rel="stylesheet" href="study.css?v=4">
 <link rel="stylesheet" href="../brand.css?v=nav2">
 <script src="../theme.js?v=photo2"></script>
 </head>
 <body>
 <header class="aimora-site"><nav aria-label="Main"><a class="brand" href="/">AIMORA</a><a href="/AIMORAResources/getting-started/">Get started</a><a href="/AIMORAResources/example-catalog/">Examples</a><a href="/AIMORAResources/">Documentation</a><a href="/#access">Access</a><a href="https://aimora-access.ahmelkholy.workers.dev/account">Account</a></nav></header>
-<main class="wrap">
+<main class="wrap" id="poles">
 <section>
 <p class="label">Case 0007 &nbsp; / &nbsp; Archived simulation</p>
 <h1>Capacitor bank switching</h1>
@@ -23,27 +23,43 @@
 <input id="b" type="radio" name="pole"><label for="b">Pole B</label>
 <input id="c" type="radio" name="pole" checked><label for="c">Pole C</label>
 <div class="plots">
-<figure><img src="pole-A.svg" alt="Pole A, with bus and bank traces. The voltage difference reaches its largest recorded magnitude at the right boundary."><figcaption><strong>1.881 pu at 50.00 ms</strong>The largest sample falls at the end of the record. Extend the study before drawing conclusions about the next crest.</figcaption></figure>
-<figure><img src="pole-B.svg" alt="Pole B, with bus and bank traces. The largest excursion is negative."><figcaption><strong>1.851 pu at 30.55 ms</strong>The deepest trough gives the largest magnitude. Looking only for positive crests would miss it.</figcaption></figure>
-<figure><img src="pole-C.svg" alt="Pole C, with bus and bank traces. The largest positive crest occurs at 44.45 milliseconds."><figcaption><strong>2.515 pu at 44.45 ms</strong>Pole C has the largest magnitude in the 50 ms window. A one-cycle record would miss this particular crest.</figcaption></figure>
+<figure><img src="pole-A.svg" alt="Pole A, with bus and bank traces. The voltage difference reaches its largest recorded magnitude at the right boundary."><figcaption><strong>1.881 pu at 50.00 ms</strong>The last sample is the largest. Earlier crests at 16.65 and 33.35 ms also round to 1.881 pu.</figcaption></figure>
+<figure><img src="pole-B.svg" alt="Pole B, with bus and bank traces. The largest excursion is negative."><figcaption><strong>1.851 pu at 30.55 ms</strong>The bus is near −1.000 pu and the bank holds +0.851 pu. Their difference is negative, so look for a trough.</figcaption></figure>
+<figure><img src="pole-C.svg" alt="Pole C, with bus and bank traces. The largest positive crest occurs at 44.45 milliseconds."><figcaption><strong>2.515 pu at 44.45 ms</strong>This is the largest stored sample. The earlier crest at 11.10 ms also rounds to 2.515 pu. The bus is near +1.000 pu and the bank holds −1.515 pu.</figcaption></figure>
 </div>
 </fieldset>
-<p class="note">Values above are magnitudes in per unit (pu). The dotted vertical line marks the opening command. Samples are 50 µs apart. The voltage trace alone cannot establish when current stops flowing.</p>
+<p class="note">Values above are magnitudes in per unit (pu). The dotted vertical line marks the opening command. Samples are 50 µs apart. The magnitude first exceeds 0.001 pu at 2.90 ms on C and 7.05 ms on A and B. These times mark voltage separation. To determine when current stops flowing, check the pole currents and switch states.</p>
 </section>
 <section>
-<h2>Watch all three poles</h2>
-<video controls playsinline preload="metadata" aria-label="Silent replay of the archived three-pole voltage record" src="switching.mp4"></video>
-<p>The replay stretches 50 ms into 15 seconds. The clock shows simulation time. The peak magnitudes rank C, A, then B.</p>
+<h2 id="replay">Watch the three pole voltages</h2>
+<p>Play the 50 ms record in 15 seconds. The clock shows simulation time. Pole C has the largest voltage magnitude, followed by A and B.</p>
+<video controls playsinline preload="metadata" width="1280" height="720" aria-label="Silent replay of the archived breaker pole voltages" src="switching.mp4?v=53213829806"><a href="switching.mp4?v=53213829806">Download the silent replay</a></video>
 </section>
 <section>
-<h2>Change the recording window</h2>
+<h2 id="window">Does a longer recording change the answer?</h2>
+<p>Look at pole C over one 60 Hz cycle and then over three. Both windows start at 0 ms and include the opening command at 1 ms.</p>
+<table>
+<caption>Largest recorded magnitude on pole C</caption>
+<thead><tr><th scope="col">Window</th><th scope="col">Time</th><th scope="col">Magnitude</th></tr></thead>
+<tbody><tr><th scope="row">16.67 ms</th><td>11.10 ms</td><td>2.51503 pu</td></tr>
+<tr><th scope="row">50 ms</th><td>44.45 ms</td><td>2.51504 pu</td></tr></tbody>
+</table>
+<p>Both readings round to <strong>2.515 pu</strong>. The 50 µs sampling interval does not divide a 60 Hz cycle evenly. Samples land at slightly different points near each crest. The later maximum alone does not establish that the voltage is growing.</p>
+<details><summary>Reproduce the two windows in Python (optional)</summary>
 <ol>
 <li>Download the <a href="Switching.ipynb" download>notebook</a> and open it in Jupyter with Python 3 and Matplotlib. Run both cells to download and plot the archived samples.</li>
 <li>Set <code>end_ms</code> to <code>16.67</code> and rerun the plot cell. Which peak times change?</li>
-<li>Restore <code>50</code> to see the full record. To investigate a later crest you would need a longer simulation.</li>
+<li>Restore <code>50</code> and rerun the plot cell. Check the printed values for C against the table. This changes only the portion of the saved record you inspect.</li>
 </ol>
-<div class="links"><a href="/AIMORAResources/generated/breaker-voltage/">Worked example</a><a href="/AIMORAResources/generated/classic_case0007_capacitor_bank_recovery_voltage_timeseries.csv" download>Download CSV</a><a href="https://github.com/AIMORA-dev/AIMORAResources/tree/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples/classic_emtp/case0007_capacitor_bank_recovery_voltage">Network inputs</a><a href="https://github.com/AIMORA-dev/.github/actions/runs/53046314998">Plot and notebook checks</a></div>
+</details>
+<div class="links"><a href="/AIMORAResources/generated/breaker-voltage/">Worked example</a><a href="/AIMORAResources/generated/classic_case0007_capacitor_bank_recovery_voltage_timeseries.csv" download>Download CSV</a><a href="https://github.com/AIMORA-dev/AIMORAResources/tree/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples/classic_emtp/case0007_capacitor_bank_recovery_voltage">Network inputs</a><a href="https://github.com/AIMORA-dev/.github/actions/runs/53213829806">Plot and notebook checks</a></div>
+</section>
+<section>
+<h2>Study a different capacitor bank</h2>
+<p>Changing the capacitance requires a new simulation. The desktop app is in private testing. Approval does not provide an installer. Sign in to AIMORA Center, then reopen the link you chose if needed. Both routes require approval.</p>
+<div class="links"><a href="https://aimora-access.ahmelkholy.workers.dev/research">Apply for noncommercial university research</a><a href="https://aimora-access.ahmelkholy.workers.dev/contact?topic=Industry%20and%20quotes">Ask about an industrial pilot</a></div>
+<p class="note">For industry, select <strong>Industry and quotes</strong> in Contact. Describe your study without sharing confidential files or payment details. Industrial access requires a paid agreement. Check back in Center for replies.</p>
 </section>
 </main>
-<footer><div class="wrap"><a href="/">AIMORA</a> &nbsp; / &nbsp; <a href="/AIMORAResources/generated/tower-surge/">Next study · Lightning on a 230 kV line →</a> &nbsp; / &nbsp; <a href="https://github.com/AIMORA-dev/.github/blob/main/AI-USE.md">AI use</a></div></footer>
+<footer><div class="wrap"><a href="/">AIMORA</a> &nbsp; / &nbsp; <a href="/AIMORAResources/getting-started/">Free exercises</a> &nbsp; / &nbsp; <a href="https://github.com/AIMORA-dev/.github/blob/main/AI-USE.md">AI use</a></div></footer>
 </body></html>

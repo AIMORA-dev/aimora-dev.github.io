@@ -16,22 +16,22 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="aimora-site">
 <nav aria-label="Main"><a class="brand" href="/">AIMORA</a>
-<a href="/AIMORAResources/getting-started/">Get started</a><a href="/AIMORAResources/example-catalog/">Examples</a><a href="/AIMORAResources/">Documentation</a><a href="#access">Access</a><a href="https://aimora-access.ahmelkholy.workers.dev/account">Account</a></nav>
+<a href="/AIMORAResources/getting-started/">Get started</a><a href="/studies/">Examples</a><a href="/AIMORAResources/">Documentation</a><a href="#access">Pilot access</a><a href="https://aimora-access.ahmelkholy.workers.dev/account">Account</a></nav>
 <div class="hero">
 <div class="wrap">
 <p class="label">AIMORA</p>
 <h1>Power system<br>simulation</h1>
-<p>Model electrical networks and study electromagnetic transients, from the first travelling wave on a line to the recovery voltage across a circuit breaker.</p>
-<div class="links"><a class="button" href="/AIMORAResources/getting-started/">Try a free example →</a><a href="#access">Apply for a license</a></div>
+<p>Study electromagnetic transients in power networks. Explore a recorded breaker opening in your browser. No installation or account required.</p>
+<div class="links"><a class="button" href="/switching/#replay">Watch the 15-second replay →</a><a href="/AIMORAResources/getting-started/#Calculate-transformer-parameters">Transformer calculation · Julia required</a></div>
 </div></div>
 </header>
 <main id="content">
 <section class="wrap feature" aria-labelledby="switching">
 <div>
 <p class="label">Capacitor bank switching</p>
-<h2 id="switching">Which pole sees the highest recovery voltage?</h2>
-<p>All three poles receive an opening command at 1 ms. As the supply voltage swings against the charge retained by the bank, pole C reaches 2.515 pu at 44.45 ms.</p>
-<a href="/switching/">Inspect each pole and watch the replay →</a>
+<h2 id="switching">How do the terminal voltages give 2.515 pu?</h2>
+<p>At 11.10 ms, the supply side of pole C is near +1.000 per unit (pu) while the capacitor bank holds −1.515 pu. The voltage across the open contacts is the difference between the two.</p>
+<a href="/switching/#window">Check the first cycle against the full record →</a>
 </div>
 <figure><a href="/switching/"><img src="/AIMORAResources/generated/breaker-voltage.svg" width="800" height="382" alt="Voltage across each breaker pole over 50 milliseconds. Pole C has the largest positive crest."></a>
 <figcaption>Archived AIMORA simulation · Case 0007 · 50 µs sampling interval</figcaption></figure>
@@ -39,9 +39,9 @@
 <section class="wrap" id="studies">
 <p class="label">Applications</p>
 <h2>What you can run today</h2>
-<p>Plot a circuit response and explore saved waveforms for free, without an account. For your own network, production simulations require a licensed solver. The Windows runtime is in pilot testing. There is no public installer.</p>
+<p>Explore recorded studies in your browser or run free calculations with Julia. Production network studies require a licensed runtime. Desktop access is in private testing and there is no public installer.</p>
 <div class="scope">
-<div><h3>Free examples</h3><p>Change the resistance in a series RLC circuit and plot the result. Read the saved inputs and waveforms of every case.</p><a href="/AIMORAResources/example-catalog/">Browse examples →</a></div>
+<div><h3>Free examples</h3><p>Inspect a recorded AIMORA switching waveform. Install the public AIMORA package to convert transformer test data into winding matrices.</p><a href="/studies/">Browse examples →</a> · <a href="/downloads/">Downloads</a></div>
 <div><h3>Licensed studies</h3><p>Model switching events and inspect voltages and currents across a network with the electromagnetic transient solver.</p><a href="/AIMORAResources/prepare-study/">Prepare a study →</a></div>
 <div><h3>Planned studies</h3><p>Read the methods for balanced power flow and short circuits. These standalone studies are still in development.</p><a href="/AIMORAResources/generated/availability/">See what you can run →</a></div>
 </div>
@@ -62,12 +62,19 @@
 <section class="wrap" id="access">
 <p class="label">Licensing</p>
 <h2>Accounts, licenses and support</h2>
-<p>Request a three-month or one-year production license through AIMORA Center. Each request is reviewed before activation.</p>
-<div class="links"><a class="button" href="https://aimora-access.ahmelkholy.workers.dev/account">Create an account or sign in →</a></div>
-<dl><dt>Free account</dt><dd>Sign in to manage your profile and requests. You can read the manual and run free examples without signing in.</dd>
-<dt>University research</dt><dd>Noncommercial research is free with approval. Sign in, enter your university email, describe your research and its funding, and confirm noncommercial use.<br><a href="https://aimora-access.ahmelkholy.workers.dev/research">Apply for a research license →</a></dd>
-<dt>Industry</dt><dd>Commercial studies require a paid agreement. Tell us about your team and deployment needs.<br><a href="https://aimora-access.ahmelkholy.workers.dev/contact">Request a quote →</a></dd>
-<dt>Existing users</dt><dd>Review an agreement, activate a Windows pilot license or read support replies.<br><a href="https://aimora-access.ahmelkholy.workers.dev/">Open AIMORA Center →</a></dd></dl>
+<p>A free account lets you request access and read private replies. Production simulations require an approved license. The desktop app is in private testing. Approval does not provide an installer.</p>
+<dl>
+<dt>University research</dt>
+<dd>Apply for free noncommercial use. Sign in, reopen the research application and enter your university email, research purpose and funding. Confirm that the study is noncommercial.<br><a href="https://aimora-access.ahmelkholy.workers.dev/research">Apply for a research license →</a></dd>
+<dt>Industry</dt>
+<dd>In Contact, choose <strong>Industry and quotes</strong>. Describe your study and operating system. Industrial access requires an agreement and payment confirmation. Keep payment details and confidential files out of messages.<br><a href="https://aimora-access.ahmelkholy.workers.dev/contact?topic=Industry%20and%20quotes">Discuss an industrial pilot →</a></dd>
+<dt>Existing requests</dt>
+<dd>Sign in with the method you used to apply. Check back in Center for replies, request updates and agreement terms. Approved licenses run for three months or one year.<br><a href="https://aimora-access.ahmelkholy.workers.dev/">Open AIMORA Center →</a></dd>
+</dl>
+<details><summary>Which sign-in method should I use?</summary>
+<p>On your first visit, choose GitHub, LinkedIn or a passkey. Use the same method when you return. Matching email addresses do not merge accounts.</p>
+<p>Already using GitHub? Sign in with GitHub and connect LinkedIn in My account within five minutes of signing in. Creating a new passkey account starts a separate profile.</p>
+<a href="https://aimora-access.ahmelkholy.workers.dev/account">Sign in or create a free account →</a></details>
 <div class="links"><a href="https://aimora-access.ahmelkholy.workers.dev/contact">Contact us</a><a href="https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md">Licensing terms</a></div>
 </section>
 <div class="tint"><section class="wrap" id="platform">

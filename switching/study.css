@@ -10,7 +10,14 @@ figure{margin:18px 0;display:none;align-items:center;gap:3%}
 #a:checked~.plots figure:first-child,#b:checked~.plots figure:nth-child(2),#c:checked~.plots figure:last-child{display:grid;grid-template-columns:2.3fr 1fr}
 img,video{width:100%;height:auto;display:block}
 figcaption{background:var(--wash);padding:24px}
-strong{display:block;font-size:1.32em;line-height:1.2;margin-bottom:16px;color:var(--link)}
+figcaption strong{display:block;font-size:1.32em;line-height:1.2;margin-bottom:16px;color:var(--link)}
 .note{font-size:.92em;color:var(--quiet)}
 li{margin:12px 0;max-width:72ch}
 @media(max-width:800px){.plots figure{grid-template-columns:1fr!important;gap:14px}label{padding:8px 12px}}
+table{width:100%;max-width:38rem;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.875rem,3vw,1.05rem)}
+caption{text-align:left;font-weight:600;padding-bottom:.6rem}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:.6rem .25rem}
+th:first-child{text-align:left}
+thead{background:var(--wash)}
+summary{cursor:pointer;color:var(--link);font-weight:600}
+#replay,#window{scroll-margin-top:5rem}

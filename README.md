@@ -12,6 +12,9 @@ The figures use [archived simulation samples](https://github.com/AIMORA-dev/AIMO
 
 ## Site files
 
+- [Engineering studies](studies/index.html) and [archived data license](studies/CASE-LICENSE.txt)
+- [Downloads](downloads/index.html) and [report template](downloads/report.md)
+
 - [Homepage](index.html) and [shared styles](site.css)
 - [Switching study](switching/index.html) and [plot controls](switching/study.css)
 - [Website license](LICENSE) and [case attribution](https://github.com/AIMORA-dev/AIMORAResources/blob/5c4c791/AIMORACases/examples/classic_emtp/SOURCE.md)
