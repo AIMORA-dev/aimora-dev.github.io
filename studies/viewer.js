@@ -17,7 +17,11 @@
       const table=el('table','');
       [c.labels,...c.values].forEach((row,i)=>{
         const tr=table.insertRow();
-        for(const v of row) tr.append(el(i?'td':'th',v));
+        row.forEach((v,j)=>{
+          const cell=el(i && j?'td':'th',v);
+          if(!i || !j)cell.scope=i?'row':'col';
+          tr.append(cell);
+        });
       });
       table.createCaption().textContent='Winding impedance (Ω)';
       $('plot').replaceChildren(table);
@@ -103,6 +107,7 @@
       row.append(name,proof,el('small',c.status));
       if(c.file){
         const view=el('button','Inspect');
+        view.setAttribute('aria-label','Inspect '+c.title);
         view.onclick=()=>{$('study').value=c.id;show();$('study').focus();$('study').scrollIntoView({block:'center'});};
         row.append(view);
       }

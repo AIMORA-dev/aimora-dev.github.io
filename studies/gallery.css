@@ -22,7 +22,7 @@ table{width:100%;border-collapse:collapse;font:1rem monospace;overflow-wrap:anyw
 td,th,caption{padding:.65em;border:1px solid var(--line)}
 @media(max-width:680px){#list>div{grid-template-columns:1fr 1fr}#list>div>a:first-child{grid-column:1/-1}table{font-size:.8rem}#diagram{font-size:.85rem}}
 @media print{
-html:root{color-scheme:light;--text:#111;--paper:#fff;--quiet:#222;--link:#005659;--wash:#fff;--line:#bbb}
+html:root,html:root[data-aimora-theme]{color-scheme:light;--text:#111;--paper:#fff;--quiet:#222;--link:#005659;--wash:#fff;--line:#bbb}
 header,.screen,#controls,summary{display:none!important}
 main.wrap,article{margin:0;padding:0;width:100%;border:0}
 body,main p,output,#diagram{font-size:10pt;line-height:1.3}
