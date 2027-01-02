@@ -33,3 +33,5 @@ AI tools and agents may help you learn AIMORA, run studies and build noncommerci
 ## Before publishing
 
 Run `python3 .github/check-site.py` from this checkout. With sibling source repositories, run `python3 .github/check-site.py ../AIMORAResources ../AIMORASkills` to check the shared theme and case records as well. These offline checks cover product navigation, local files, anchors and sitemap entries. Verify the deployed manual and Center routes separately.
+
+[Product site checks](https://github.com/AIMORA-dev/aimora-dev.github.io/actions/workflows/check-site.yml) run on pull requests and pushes to main. They read only the shared assets from the public manual and Skills repositories. Use **Run workflow** to check changes made in those repositories between website updates. The job checks source files. Pages publishes separately.
