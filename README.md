@@ -12,6 +12,9 @@ The figures use [archived simulation samples](https://github.com/AIMORA-dev/AIMO
 
 ## Site files
 
+- [AI guide](ai/index.html) and [benchmark template](downloads/benchmark.md)
+- [Product navigation](navigation.css) holds site-only adjustments. The shared theme files stay identical to the manual copies.
+
 - [Engineering studies](studies/index.html) and [archived data license](studies/CASE-LICENSE.txt)
 - [Downloads](downloads/index.html) and [report template](downloads/report.md)
 
@@ -26,3 +29,7 @@ Choose System, Light or Dark in the header. The website and manual share the bro
 ## Using AI tools
 
 AI tools and agents may help you learn AIMORA, run studies and build noncommercial projects. Commercial use, including commercial AI training, needs written permission. Keep license and attribution notices, and do not use AI to bypass activation or obtain the private solver. See the [AI use policy](https://github.com/AIMORA-dev/.github/blob/main/AI-USE.md).
+
+## Before publishing
+
+Run `python3 .github/check-site.py` from this checkout. With sibling source repositories, run `python3 .github/check-site.py ../AIMORAResources ../AIMORASkills` to check the shared theme and case records as well. These offline checks cover product navigation, local files, anchors and sitemap entries. Verify the deployed manual and Center routes separately.
